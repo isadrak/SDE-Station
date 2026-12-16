@@ -8,6 +8,10 @@ Démo en ligne : https://isadrak.github.io/SDE-Station/ (bouton « Voir une dém
 
 Ce dépôt a été créé à partir de mon dossier de travail une fois la station fonctionnelle, d'où le gros premier commit.
 
+| La station terminée, sur son pied de table | L'intérieur : carte maison, ESP32, SDS011 et BME680 |
+|:---:|:---:|
+| <img src="docs/images/photo-station.jpg" width="400" alt="Station SDE terminée sur son pied de table, socle éclairé en vert par la bande LED"> | <img src="docs/images/photo-interieur.jpg" width="400" alt="Boîtier ouvert : carte porteuse KiCad avec l'ESP32, capteur SDS011 et BME680 dans la chambre d'air frais"> |
+
 <img src="docs/images/accueil-ordinateur.png" alt="Accueil de l'application SDE" width="820">
 
 ---
@@ -22,7 +26,7 @@ C'est un projet personnel que j'ai mené seul, de la carte au boîtier :
 - Firmware en C++ (FreeRTOS, deux cœurs, watchdog, historique de 30 jours en flash, mises à jour OTA, journal qui survit aux plantages).
 - Appli web (PWA) servie par la station elle-même, plus une appli Android.
 - Accès à distance par MQTT sur TLS (EMQX Cloud).
-- Boîtier paramétrique sous OpenSCAD (mur ou table), avec un socle prévu pour une bande LED qui prend la couleur de la note.
+- Boîtier paramétrique sous OpenSCAD (mur ou table), avec un socle éclairé par une bande LED qui prend la couleur de la note.
 
 | Accueil sur téléphone | Mesures (thème sombre) | Vue ingénieur |
 |:---:|:---:|:---:|
@@ -92,7 +96,7 @@ Sujets MQTT sous `sde/<SDE-XXXX>/` : `status` (testament online/offline), `info`
 | MH-Z19B | CO2 par infrarouge non dispersif, 0–5000 ppm | UART : IO16 (RX), IO17 (TX) |
 | SDS011 | Particules PM2.5 et PM10, diffusion laser | UART : IO26 (RX), IO27 (TX) |
 | BME680 | Température, humidité, pression, gaz (COV) | I2C : IO21 (SDA), IO22 (SCL) |
-| Bande WS2812B (commandée, à monter) | Lumière murale couleur de la note | IO18 via 330 Ω |
+| Bande WS2812B (22 LED) | Lumière du socle, couleur de la note | IO18 via 330 Ω |
 | Carrier board maison (KiCad) | Connecteurs, découplage 220 µF / 100 nF, alim 5 V USB | — |
 
 ### La carte électronique
@@ -170,7 +174,6 @@ Quelques problèmes rencontrés en route et comment je les ai trouvés :
 
 ## Suite
 
-- Monter la bande LED (commandée) sur la carte V1, avec un fil soudé sur IO18.
 - PCB V2 : routage du GND du MH-Z19B, résistances de tirage I2C corrigées, sortie pour la bande LED (74AHCT1G125, 1000 µF).
 - Table de partitions plus grande pour faire de la place au programme.
 - Tableau de bord InfluxDB + Grafana abonné aux mêmes sujets MQTT.
